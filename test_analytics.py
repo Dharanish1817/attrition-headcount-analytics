@@ -21,3 +21,8 @@ def test_cohorts(tmp_path):
     df=clean(pd.read_csv(p))
     c=cohorts(df,"2025-01-01")
     assert c.tenure_band.notna().all()
+
+def test_invalid_period(tmp_path):
+    p=tmp_path/"employees.csv";generate(p)
+    df=clean(pd.read_csv(p))
+    with pytest.raises(ValueError): metrics(df,"2025-01-01","2025-01-01")
